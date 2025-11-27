@@ -38,9 +38,7 @@ export default function NavigationMenu({ authenticated }) {
 
           // Cierre de sesión exitoso. Se redirige y re-carga desde la ruta raíz.
           window.location.href = "/";
-      } catch (e) {
-          // Se encontraron errores en la solicitud. Se muestran en consola y por alerta.
-          console.log(e);
+      } catch (e) {;
           alert(`Error encontrado:\n\n${e.message}`);
       }
     };

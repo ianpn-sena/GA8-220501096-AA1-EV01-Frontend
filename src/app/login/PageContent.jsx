@@ -24,7 +24,6 @@ export default function LoginContent() {
 
             window.location.href = "/";
         } catch (e) {
-            console.log(e);
             alert(`Error encontrado:\n\n${e.message}`);
         }
     };

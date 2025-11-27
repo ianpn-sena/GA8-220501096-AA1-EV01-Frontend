@@ -48,7 +48,7 @@ export default async function ModificarUsuarioPage({ params }) {
         <main className="flex flex-col items-center bg-background text-primary text-center p-8 sm:min-h-[500px]">
             <h1 className="text-4xl font-extrabold mb-8">Información de Usuario</h1>
             <Link href="/administracion/usuarios" className="block bg-secondary text-background font-bold my-4 mb-8 p-4 text-xl">Volver</Link>
-            <UserForm data={data} operation="update" alertMessage="Usuario modificado exitosamente!" redirect={true} />
+            <UserForm data={data} operation="update" alertMessage="¡Usuario modificado exitosamente!" redirect={true} />
         </main>
     );
 };

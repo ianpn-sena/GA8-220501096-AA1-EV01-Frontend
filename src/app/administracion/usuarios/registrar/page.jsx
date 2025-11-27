@@ -30,7 +30,7 @@ export default async function RegistrarUsuarioPage() {
 	<main className="flex flex-col items-center bg-background text-primary text-center p-8 sm:min-h-[500px]">
 		<h1 className="text-4xl font-extrabold mb-8">Registrar Usuario</h1>
 		<Link href="/administracion/usuarios" className="block bg-secondary text-background font-bold my-4 mb-8 p-4 text-xl">Volver</Link>
-		<UserForm operation="create" alertMessage="Usuario registrado exitosamente!" redirect={true} />
+		<UserForm operation="create" alertMessage="¡Usuario registrado exitosamente!" redirect={true} />
 	</main>
   );
 };
