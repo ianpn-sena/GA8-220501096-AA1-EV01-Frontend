@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function UserForm({ data = {}, operation = "read", alertMessage = null, redirect = false }) {    
+    const router = useRouter();
+
     const [names, setNames] = useState(data?.names || "");
     const [surname, setSurname] = useState(data?.surname || "");
     const [documentTypeId, setDocumentTypeId] = useState(data?.document?.documentType?.id || "");
@@ -53,21 +56,22 @@ export default function UserForm({ data = {}, operation = "read", alertMessage =
             if (!response.ok) {
                 throw new Error('Error de servidor.');
             }
+
+            if (alertMessage) {
+                alert(alertMessage);
+            }
+
+            if (redirect) {
+                if (operation === "create") {
+                    router.push(`/administracion/usuarios/${(await response.json()).id}`);
+                }
+            }
         } catch (err) {
             // Si se levantó un error, se le muestra al usuario.
             if (err instanceof Error) {
                 console.error(err);
                 alert("Error encontrado:\n\n" + err.message);
-                return;
             }
-        }
-
-        if (alertMessage) {
-            alert(alertMessage);
-        }
-
-        if (redirect) {
-            // TO-DO: por hacer.
         }
     };
 
