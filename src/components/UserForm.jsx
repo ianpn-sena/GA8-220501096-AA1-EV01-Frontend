@@ -62,9 +62,7 @@ export default function UserForm({ data = {}, operation = "read", alertMessage =
             }
 
             if (redirect) {
-                if (operation === "create") {
-                    router.push(`/administracion/usuarios/${(await response.json()).id}`);
-                }
+                router.push("/administracion/usuarios");
             }
         } catch (err) {
             // Si se levantó un error, se le muestra al usuario.

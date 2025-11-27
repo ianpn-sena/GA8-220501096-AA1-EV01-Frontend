@@ -57,9 +57,9 @@ export default async function ViewUsers() {
             <tbody>
               { data.map((user) => (
                 <tr key={user.id}>
-                  <td className="text-left"><Link href="#" className="underline">{user.names}</Link></td>
-                  <td><Link href="#" className="underline">{user.surname}</Link></td>
-                  <td className="text-right"><Link href="#" className="underline">Modificar</Link>, <Link href="#" className="underline">Eliminar</Link></td>
+                  <td className="text-left"><Link href={`/administracion/usuarios/${user.id}`} className="underline">{user.names}</Link></td>
+                  <td><Link href={`/administracion/usuarios/${user.id}`} className="underline">{user.surname}</Link></td>
+                  <td className="text-right"><Link href={`/administracion/usuarios/${user.id}/modificar`} className="underline">Modificar</Link>, <Link href="#" className="underline">Eliminar</Link></td>
                 </tr>
               ))}
             </tbody>
