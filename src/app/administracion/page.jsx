@@ -1,8 +1,6 @@
 import { cookies } from 'next/headers'
 import { redirect } from "next/navigation";
 
-import LandingAdministracionContent from './PageContent';
-
 /**
  * Página de aterrizaje (portal) para usuarios que hacen parte de la administración
  * general.
@@ -38,6 +36,12 @@ export default async function LandingAdministracion() {
 	});
 	const data = await response.json();
 
-	// Se pasa el usuario al componente principal de lado de cliente de esta página.
-	return <LandingAdministracionContent user={data} />;
+	return (
+		<main className="flex items-center bg-background text-primary text-center p-8 sm:min-h-[500px]">
+			<div className="mx-auto">
+				<h1 className="text-4xl font-bold mb-16">¡Bienvenidx, «<span className="text-secondary">{ data?.names } { data?.surname }</span>»!</h1>
+				<p className="text-2xl">Seleccione una opción en el menú superior para continuar.</p>
+			</div>
+		</main>
+	);
 };

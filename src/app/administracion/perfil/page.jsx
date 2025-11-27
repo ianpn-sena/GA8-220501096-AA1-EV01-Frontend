@@ -37,8 +37,10 @@ export default async function PerfilPage() {
 	const data = await response.json();
   
   // Muestra el componente principal de esta página.
-  return <>
-  	<h1 className="text-4xl font-extrabold mb-8">Actualizar Perfil</h1>
-	<UserForm data={data} operation="update" alertMessage="Usuario actualizado exitosamente!" />
-  </>;
+  return (
+	<main className="flex flex-col items-center bg-background text-primary text-center p-8 sm:min-h-[500px]">
+		<h1 className="text-4xl font-extrabold mb-8">Actualizar Perfil</h1>
+		<UserForm data={data} operation="update" alertMessage="Usuario actualizado exitosamente!" />
+	</main>
+  );
 };

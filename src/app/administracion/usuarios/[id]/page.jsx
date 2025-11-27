@@ -1,5 +1,8 @@
 import { cookies } from 'next/headers';
 import { redirect } from "next/navigation";
+
+import Link from 'next/link';
+
 import UserForm from '@/components/UserForm';
 
 /**
@@ -41,8 +44,11 @@ export default async function VerUsuarioPage({ params }) {
     
 	const data = await response.json();
   
-    return <>
-        <h1 className="text-4xl font-extrabold mb-8">Información de Usuario</h1>
-        <UserForm data={data} operation="read" />
-    </>;
+    return (
+        <main className="flex flex-col items-center bg-background text-primary text-center p-8 sm:min-h-[500px]">
+            <h1 className="text-4xl font-extrabold mb-8">Información de Usuario</h1>
+            <Link href="/administracion/usuarios" className="block bg-secondary text-background font-bold my-4 mb-8 p-4 text-xl">Volver</Link>
+            <UserForm data={data} operation="read" />
+        </main>
+    );
 };
