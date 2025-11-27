@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 
-import NavigationMenu from "@/components/Header";
+import NavigationMenu from '@/components/Header';
 import About from "@/components/Footer";
 
 /**
@@ -33,9 +33,9 @@ export default async function RootLayout({ children }) {
     <html lang="es">
       <body className="bg-foreground text-background">
         <NavigationMenu authenticated={ token?.value ? true : false } />
-        <div className="bg-background text-primary text-center p-8">
-          {children}
-        </div>
+          <div className="bg-background text-primary text-center p-8">
+            {children}
+          </div>
         <About />
       </body>
     </html>

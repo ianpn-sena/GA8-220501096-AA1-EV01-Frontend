@@ -1,7 +1,7 @@
 import { cookies } from 'next/headers';
 import { redirect } from "next/navigation";
 
-import PerfilContent from "./PageContent";
+import UserForm from '@/components/UserForm';
 
 /**
  * Página de vista y modificación de perfil del usuario actualmente autenticado.
@@ -37,5 +37,5 @@ export default async function PerfilPage() {
 	const data = await response.json();
   
   // Muestra el componente principal de esta página.
-  return <PerfilContent user={data} />;
+  return <UserForm data={data} operation="update" alertMessage="Usuario actualizado exitosamente!" />
 };
