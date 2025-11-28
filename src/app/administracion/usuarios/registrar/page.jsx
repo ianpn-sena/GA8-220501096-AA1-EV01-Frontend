@@ -6,14 +6,12 @@ import Link from 'next/link';
 import UserForm from '@/components/UserForm';
 
 /**
- * Página de vista y modificación de perfil del usuario actualmente autenticado.
+ * Página de registro de nuevos usuarios.
  * 
- * La funcionalidad no está completamente implementada, y, actualmente consiste de
- * un formulario de solo lectura que es llenado con datos del usuario autenticado,
- * tomados del backend.
- * 
- * En caso de no existir una sesión vigente, se redirige el usuario a la página de
- * login.
+ * Presenta un formulario que siempre iniciará en blanco, y debe ser llenado y enviado por
+ * el usuario.
+ *
+ * Usa el componente UserForm.
  */
 export default async function RegistrarUsuarioPage() {
 	// Se obtiene información de sesión.
@@ -26,11 +24,12 @@ export default async function RegistrarUsuarioPage() {
 		redirect("/login");
 	}
   
-  return (
-	<main className="flex flex-col items-center bg-background text-primary text-center p-8 sm:min-h-[500px]">
-		<h1 className="text-4xl font-extrabold mb-8">Registrar Usuario</h1>
-		<Link href="/administracion/usuarios" className="block bg-secondary text-background font-bold my-4 mb-8 p-4 text-xl">Volver</Link>
-		<UserForm operation="create" alertMessage="¡Usuario registrado exitosamente!" redirect={true} />
-	</main>
-  );
+	// Regresa el JSX del formulario de creación de usuarios. Usa e incluye UserForm.
+	return (
+		<main className="flex flex-col items-center bg-background text-primary text-center p-8 sm:min-h-[500px]">
+			<h1 className="text-4xl font-extrabold mb-8">Registrar Usuario</h1>
+			<Link href="/administracion/usuarios" className="block bg-secondary text-background font-bold my-4 mb-8 p-4 text-xl">Volver</Link>
+			<UserForm operation="create" alertMessage="¡Usuario registrado exitosamente!" redirect={true} />
+		</main>
+	);
 };

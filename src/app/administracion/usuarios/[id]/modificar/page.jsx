@@ -6,20 +6,20 @@ import Link from 'next/link';
 import UserForm from '@/components/UserForm';
 
 /**
- * Página de vista y modificación de perfil del usuario actualmente autenticado.
+ * Define la página de modificación/actualización de usuarios existentes individuales.
  * 
- * La funcionalidad no está completamente implementada, y, actualmente consiste de
- * un formulario de solo lectura que es llenado con datos del usuario autenticado,
- * tomados del backend.
- * 
- * En caso de no existir una sesión vigente, se redirige el usuario a la página de
- * login.
+ * Presenta un formulario editable pre-llenado con información de un usuario existente.
+ *  
+ * @param params Parámetros de ruta. **debe** contener una propiedad "id"
+ * @returns El JSX del componente página
  */
 export default async function ModificarUsuarioPage({ params }) {
     // Se obtiene información de sesión.
     const cookieStore = await cookies();
     const token = cookieStore.get('SGPS_SESSION_TOKEN');
     const userId = cookieStore.get('SGPS_SESSION_USER');
+
+    // Parámetro "id" obtenido de la ruta/URL; corresponde a un ID de usuario existente
     const { id } = await params;
 
     // Si no se encontró una sesión válida, se redirige a la página de login.
@@ -27,7 +27,7 @@ export default async function ModificarUsuarioPage({ params }) {
         redirect("/login");
     }
 
-	// Hace una solicitud al endpoint de obtención de Usuarios, usando el ID de usuario de la sesión.
+	// Hace una solicitud al endpoint de obtención de un usuario, usando su ID.
 	// Esta solicitud envía manualmente el token de sesión como una cookie.
 	// No encontré una manera más sencilla de hacer esto sin recurrir a librerías de terceros.
 	const response = await fetch(`${process.env.API_ROOT}/user/${id}`, {
@@ -38,12 +38,15 @@ export default async function ModificarUsuarioPage({ params }) {
 		}
 	});
 
+    // Redirige al listado de usuarios si el código de estado de la respuesta no es 2XX.
     if (!response.ok) {
         redirect("/administracion/usuarios");
     }
     
+    // Convierte el cuerpo de la respuesta en JSON
 	const data = await response.json();
   
+    // Usa el JSON anterior para llenar y regresar el JSX de la página. Usa UserForm.
     return (
         <main className="flex flex-col items-center bg-background text-primary text-center p-8 sm:min-h-[500px]">
             <h1 className="text-4xl font-extrabold mb-8">Información de Usuario</h1>

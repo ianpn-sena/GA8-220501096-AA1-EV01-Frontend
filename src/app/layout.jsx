@@ -28,7 +28,8 @@ export default async function RootLayout({ children }) {
   const cookieStore = await cookies();
   const token = cookieStore.get('SGPS_SESSION_TOKEN');
 
-  // Define el HTML de este Layout global compartido.
+  // Define el HTML de este Layout global compartido, pasando al header información
+  // de estado de autenticación
   return (
     <html lang="es">
       <body className="bg-foreground text-background">

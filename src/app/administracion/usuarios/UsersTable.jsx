@@ -6,12 +6,25 @@ import { useEffect, useState } from 'react';
 
 import SearchBar from '@/components/Search';
 
+/**
+ * Define un componente tabla que muestra todos los usuarios registrados en el sistema,
+ * con un campo de búsqueda que puede ser usado para filtrar las filas de la tabla.
+ * 
+ * @param users Arreglo de objetos con datos de usuarios
+ * @returns El JSX del componente tabla de usuarios
+ */
 export default function UsersTable({ users }) {
+    // Estado relacionado al filtrado de usuarios
     const [ filters, setFilters ]  = useState("");
     const [ filteredUsers, setFilteredUsers ] = useState(users);
 
+    // Método ejecutado cada vez que "filters" cambia.
+    // Filtra los usuarios disponibles dependiendo del valor de "filters"
     useEffect(() => {
         setFilteredUsers(users.filter((item) => {
+            // Solo se tendrán en cuenta los usuarios cuyo "names" o "surname" contengan
+            // la string "filters", sin importar las mayúsculas.
+            // Si filters es "", entonces no se realiza ningún filtrado.
             if (!filters || filters.trim() == "") {
                 return true;
             }
@@ -23,6 +36,7 @@ export default function UsersTable({ users }) {
         }));
     }, [filters]);
 
+    // Se regresa el JSX del componente tabla dinámica
     return (
         <>
             <SearchBar onChangeHandler={setFilters} />

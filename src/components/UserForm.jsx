@@ -3,9 +3,21 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-export default function UserForm({ data = {}, operation = "read", alertMessage = null, redirect = false }) {    
+/**
+ * Define el componente formulario que puede presentar información de usuarios en modo solo lectura,
+ * que permite crear nuevos usuarios, y que puede actualizar usuarios existentes.
+ * 
+ * @param data Datos de un usuario individual a mostrar
+ * @param operation Modo de operación del formulario. Puede ser "create", "read", "update", y "delete", aunque "delete" no está implementado
+ * @param alertMessage Mensaje a mostrar si la operación es exitosa, y solo si no es null
+ * @param redirect Si este parámetro es true, entonces al realizaar una operación exitosa, se redirige al listado de usuarios 
+ * @returns Componente React del formulario
+ */
+export default function UserForm({ data = {}, operation = "read", alertMessage = null, redirect = false }) {  
+    // Router usado para redirección a otras páginas  
     const router = useRouter();
 
+    // Propiedades de estado usados para gestionar los valores de los elementos del formulario
     const [names, setNames] = useState(data?.names || "");
     const [surname, setSurname] = useState(data?.surname || "");
     const [documentTypeId, setDocumentTypeId] = useState(data?.document?.documentType?.id || "");
@@ -20,6 +32,7 @@ export default function UserForm({ data = {}, operation = "read", alertMessage =
     const [address2, setAddress2] = useState(data?.contact?.address2 || "");
     const [zipCode, setZipCode] = useState(data?.contact?.zipCode || "");
 
+    // Mapa de modo de operación a textos de botón de acción principal
     const operationLabels = {
         "create": "Registrar Usuario",
         "read": "Leer", // No usado.
@@ -27,6 +40,7 @@ export default function UserForm({ data = {}, operation = "read", alertMessage =
         "delete": "Eliminar Usuario"
     };
 
+    // Mapa de modo de operación a método HTTP a usar
     const operationMethods = {
         "create": "POST",
         "read": null, // No usado
@@ -34,14 +48,34 @@ export default function UserForm({ data = {}, operation = "read", alertMessage =
         "delete": "DELETE"
     };
 
+    /**
+     * Realiza una solicitud al backend para crear o actualizar datos.
+     * 
+     * Este método solo es ejecutado si el formulario ha sido diligenciado exitosamente, sin errores,
+     * y solo si el modo de operación no es "read", ni una string en blanco o null.
+     * 
+     * Si alertMessage es true, entonces al realizar una acción exitosamente, se muestra un alert()
+     * con el mensje especificado en el parámetro.
+     * 
+     * Si redirect es true, entonces se redirige al listado de usuarios automáticamente al realizar
+     * una operación exitosamente.
+     * 
+     * @param {*} formData Un objeto JSON que se conforma a las especeificaciones de entrada de la API
+     * @param {*} url URL al endpoint de la API al cual se enviarán los datos de usuario del formulario
+     * @returns undefined
+     */
     const postForm = async (formData, url) => {
+        // No se hace nada si la operación es "read"
         if (!operation || operation === "read") {
             return;
         }
 
+        // Se otiene el método HTTP a usar del mapa de operaciones soportadas
         const method = operationMethods[operation];
 
+        // Se intenta hacer una solicitud a la API
         try {
+            // Importante mencionar que aquí se están enviendo los datos de la cookie de sesión manualmente
             const response = await fetch(url, {
                 method: method,
                 body: JSON.stringify(formData),
@@ -57,15 +91,17 @@ export default function UserForm({ data = {}, operation = "read", alertMessage =
                 throw new Error('Error de servidor.');
             }
 
+            // Se muestra un mensaje de alerta (éxito) si la operación fue exitosa, y si el mensaje fue especifiado
             if (alertMessage) {
                 alert(alertMessage);
             }
 
+            // Se redirige al listado de usuarios si redirect es true
             if (redirect) {
                 router.push("/administracion/usuarios");
             }
         } catch (err) {
-            // Si se levantó un error, se le muestra al usuario.
+            // Si se levantó un error, se le muestra el error al usuario en una alerta
             if (err instanceof Error) {
                 console.error(err);
                 alert("Error encontrado:\n\n" + err.message);
@@ -74,16 +110,24 @@ export default function UserForm({ data = {}, operation = "read", alertMessage =
     };
 
     /**
-     * Funcionalidad ejecutada al enviar el formulario si todos los campos son válidos.
+     * Handler de onSubmit del formulario de este componente. Valida y transforma los datos del formulario, con
+     * el objetivo de llamar postForm().
      * 
-     * Actualmente no está implementada esta funcionalidad, así que se muestra una alerta.
+     * @param event Evento DOM de onSubmit 
+     * @returns undefined
      */
     const submitForm = (event) => {
+        // Previene el manejo de evento por defecto del DOM; previene que se envíe el formulario
+        // de la manera por defecto del navegador.
         event.preventDefault();
 
+        // Se obtiene referencia al formulario del objeto evento.
         const form = event.target;
 
+        // Lo siguiente se ejecuta solo si el formulario pasa sus validaciones y si la operación no es "read"
         if (form.checkValidity() && operation && operation !== "read") {
+            // Se crea un objeto que se conforma a las especificaciones de la API,
+            // transformando y normalizando un poco los datos del formulario
             const formData = {
                 names: names.trim(),
                 surname: surname.trim(),
@@ -100,6 +144,7 @@ export default function UserForm({ data = {}, operation = "read", alertMessage =
                 zip_code: (typeof zipCode === "number") ? zipCode : (zipCode.trim() ? parseInt(zipCode) : null)
             };
 
+            // Actualiza el estado local del formulario con los datos recién-normalizados
             setNames(formData["names"]);
             setSurname(formData["surname"]);
             setDocumentTypeId(formData["document_type_id"]);
@@ -114,17 +159,26 @@ export default function UserForm({ data = {}, operation = "read", alertMessage =
             setAddress2(formData["address_2"] || "");
             setZipCode(formData["zip_code"] || "");
 
+            // Envía los datos anteriores al backend
             postForm(formData, form.action);
 
-            return;
+            return; // Terminamos
         }
 
+        // Muestra errores de validación encontrados al usuario, usando funcionalidad por defecto de HTML5
+        // Los mensajes mostrados en pantalla dependen del navegador del usuario, y de su lenguaje.
         form.reportValidity();
     };
 
+    /**
+     * Vacía todos los campos del formulario.
+     * 
+     * @param event Evento DOM emitido al hacer click en el boton "reset" 
+     */
     const resetForm = (event) => {
         event.preventDefault();
 
+        // Pone en blanco el estado local, y, con esto, los campos del formulario
         setNames("");
         setSurname("");
         setDocumentTypeId("");
@@ -140,6 +194,7 @@ export default function UserForm({ data = {}, operation = "read", alertMessage =
         setZipCode("");
     };
     
+    // Se regresa el HTML de este componente, sustituyendo los valores del estado local
     return (
         <form id="user_form" action={`${process.env.API_ROOT}/user${data?.id ? `/${data.id}` : ""}`} method="POST" className="flex flex-col items-center w-full" onSubmit={submitForm}>
             <div className="grid grid-cols-2 gap-4 my-4 items-center w-full">

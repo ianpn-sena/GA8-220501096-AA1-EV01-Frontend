@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 /**
  * La página principal de la aplicación; componente raíz.
- * Es incluido implícitamente por el Layout global (ver ""./layout.jsx").
+ * Es incluido implícitamente por el Layout global (ver "./layout.jsx").
  * 
  * Si el usuario actual tiene una sesión vigente, muestra el dashboard para
  * el usuario administrador general. De lo contrario, redirige a la página de login.

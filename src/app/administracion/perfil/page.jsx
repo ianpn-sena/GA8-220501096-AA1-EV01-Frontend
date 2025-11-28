@@ -4,14 +4,9 @@ import { redirect } from "next/navigation";
 import UserForm from '@/components/UserForm';
 
 /**
- * Página de vista y modificación de perfil del usuario actualmente autenticado.
+ * Página que permite la visualización y modificación de datos del usuario actualmente autenticado.
  * 
- * La funcionalidad no está completamente implementada, y, actualmente consiste de
- * un formulario de solo lectura que es llenado con datos del usuario autenticado,
- * tomados del backend.
- * 
- * En caso de no existir una sesión vigente, se redirige el usuario a la página de
- * login.
+ * @returns El JSX de la página
  */
 export default async function PerfilPage() {
 	// Se obtiene información de sesión.
@@ -24,7 +19,7 @@ export default async function PerfilPage() {
 		redirect("/login");
 	}
 
-	// Hace una solicitud al endpoint de obtención de Usuarios, usando el ID de usuario de la sesión.
+	// Hace una solicitud al endpoint de obtención de un usuario individual, usando el ID del usuario autenticado.
 	// Esta solicitud envía manualmente el token de sesión como una cookie.
 	// No encontré una manera más sencilla de hacer esto sin recurrir a librerías de terceros.
 	const response = await fetch(`${process.env.API_ROOT}/user/${userId?.value}`, {
@@ -34,9 +29,11 @@ export default async function PerfilPage() {
 			Cookie: `SGPS_SESSION_TOKEN=${token?.value}; SGPS_SESSION_USER=${userId?.value}`
 		}
 	});
+
+	// Se convierte en JSON la respuesta recibida.
 	const data = await response.json();
   
-  // Muestra el componente principal de esta página.
+  // Regresa el JSX principal de esta página. Usa UserForm.
   return (
 	<main className="flex flex-col items-center bg-background text-primary text-center p-8 sm:min-h-[500px]">
 		<h1 className="text-4xl font-extrabold mb-8">Actualizar Perfil</h1>

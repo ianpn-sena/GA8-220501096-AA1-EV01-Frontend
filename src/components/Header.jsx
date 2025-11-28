@@ -8,6 +8,9 @@ import Link from "next/link";
  * Muestra enlaces de navegación importantes que deben estar siempre presentes.
  * 
  * La propiedad "authenticated" es un boolean que es pasado desde el layout global.
+ * 
+ * @param authenticated true si el usuario actual está autenticado, false de lo contrario
+ * @return El JSX del componente
  */
 export default function NavigationMenu({ authenticated }) {
     // Se lee la ruta actual relativa a la raíz del host
@@ -25,7 +28,7 @@ export default function NavigationMenu({ authenticated }) {
 
       // Se intenta enviar una solicitud de finalización de sesión al backend.
       try {
-          // Aquí es importante credentials: include para recibir las cookies de sesión.
+          // Aquí es importante 'credentials: "include"' para recibir las cookies de sesión.
           const response = await fetch(`${process.env.API_ROOT}/logout`, {
               method: "GET",
               credentials: "include"
@@ -39,7 +42,8 @@ export default function NavigationMenu({ authenticated }) {
           // Cierre de sesión exitoso. Se redirige y re-carga desde la ruta raíz.
           window.location.href = "/";
       } catch (e) {;
-          alert(`Error encontrado:\n\n${e.message}`);
+        // Se muestra todo error que se haya encontrado enteriormente
+        alert(`Error encontrado:\n\n${e.message}`);
       }
     };
 

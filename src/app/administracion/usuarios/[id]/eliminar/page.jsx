@@ -4,14 +4,13 @@ import { redirect } from "next/navigation";
 import EliminarUsuarioPageContent from './PageContent';
 
 /**
- * Página de vista y modificación de perfil del usuario actualmente autenticado.
+ * Define el componente página, de lado de servidor, de eliminación de usuarios.
  * 
- * La funcionalidad no está completamente implementada, y, actualmente consiste de
- * un formulario de solo lectura que es llenado con datos del usuario autenticado,
- * tomados del backend.
+ * Muestra un pequeño diálogo de confirmación de eliminación de un usuario específico,
+ * presentando las opciones "volver" y "eliminar usuario.""
  * 
- * En caso de no existir una sesión vigente, se redirige el usuario a la página de
- * login.
+ * @param params Parámetros de la ruta/URL. **debe** contener una propiedad "id"
+ * @returns El JSX del componente página de eliminación de usuario
  */
 export default async function EliminarUsuarioPage({ params }) {
     // Se obtiene información de sesión.
@@ -25,7 +24,7 @@ export default async function EliminarUsuarioPage({ params }) {
         redirect("/login");
     }
 
-	// Hace una solicitud al endpoint de obtención de Usuarios, usando el ID de usuario de la sesión.
+	// Hace una solicitud al endpoint de obtención de un usuario, usando su ID.
 	// Esta solicitud envía manualmente el token de sesión como una cookie.
 	// No encontré una manera más sencilla de hacer esto sin recurrir a librerías de terceros.
 	const response = await fetch(`${process.env.API_ROOT}/user/${id}`, {
@@ -36,10 +35,13 @@ export default async function EliminarUsuarioPage({ params }) {
 		}
 	});
 
+    // Si el código de estado de la respuesta no es 2XX, se redirige al listado de usuarios
     if (!response.ok) {
         redirect("/administracion/usuarios");
     }
     
+    // Se convierte la respuesta en JSON, y, se incrustan estos datos en el componente
+    // de lado de cliente responsable de presentar botones con elecciones/acciones relevantes.
 	const data = await response.json();
   
     return <EliminarUsuarioPageContent data={data} />

@@ -34,8 +34,11 @@ export default async function LandingAdministracion() {
 			Cookie: `SGPS_SESSION_TOKEN=${token?.value}; SGPS_SESSION_USER=${userId?.value}`
 		}
 	});
+
+	// Se toma el JSON de la respuesta, el cual será incrustado en el JSX regresado
 	const data = await response.json();
 
+	// Regresa el JSX de este componente. Muetra un mensaje de bienvenida.
 	return (
 		<main className="flex items-center bg-background text-primary text-center p-8 sm:min-h-[500px]">
 			<div className="mx-auto">
